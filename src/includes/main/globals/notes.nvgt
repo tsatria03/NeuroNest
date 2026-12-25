@@ -13,7 +13,7 @@ key_echo_themecheck(form);
 form.monitor();
 if (key_pressed(KEY_ESCAPE) || form.is_pressed(quit))
 {
-if (yes_no("Are you sure you want to close the app?"))
+if (confirm("Are you sure you want to close the app?") == 0)
 {
 speak("exiting");
 wait(500);
@@ -26,7 +26,8 @@ notewriter();
 }
 if(form.is_pressed(newdock))
 {
-    if (yes_no("Would you like to create an untitled note?"))
+    int ans = confirm("Would you like to create an untitled note?");
+    if (ans == 0) // yes: create an untitled note
     {
         string fullpath = "data/notes/untitled.txt";
         if (file_exists(fullpath))
@@ -56,7 +57,7 @@ alert("Error", "A note with that name already exists. Please delete or rename th
             }
         }
     }
-    else
+    else if (ans == 1) // no: prompt for a custom title instead (escape, ans < 0, cancels and does nothing)
     {
         vd.set_disallowed_chars("!@#$%^&*()[]{};:'\"\\|,.<>?/+-=`~", false, "This character is not allowed.");
         string nm = vd.input_box("", "Enter the custom title of this note.");
@@ -377,7 +378,7 @@ string label = category;
 }
 if (form.is_pressed(deldock))
 {
-    if (yes_no("Are you sure you want to permanently delete this note? This cannot be undone."))
+    if (confirm("Are you sure you want to permanently delete this note? This cannot be undone.") == 0)
     {
         if (file_exists(notename))
         {

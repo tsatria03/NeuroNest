@@ -44,7 +44,7 @@ class form_menu {
 	bool automatic_intro = true; // If true, intro() is called the first time monitor() runs, then this is cleared.
 	bool side_scrolling = true; // If true, click/edge/wrap/enter sounds pan left-to-right based on the focused item's position in the active list (uses convert_to_pan via menupool).
 	bool first_letter_navigation = true; // If true, pressing a letter key jumps to the next item starting with that letter. Applied to every list created by the menu.
-	bool speak_position_information = true; // If false, the form will not auto-speak the focused item when the cursor moves. The selected item is still spoken on enter via your own speech if you want it.
+	bool speak_position_information = false; // default false for this app: menus speak the item but not its "N of M" position. (Set true per-menu to restore positions.)
 	pack_file@ pack_file; // Optional pack to load sounds from.
 
 	// Music + volume-key state (m_pro parity).

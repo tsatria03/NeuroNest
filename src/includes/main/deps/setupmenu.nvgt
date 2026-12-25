@@ -8,3 +8,17 @@ void setupmenu()
 	m.wrap = true;
 	m.speak_position_information = false; // do not speak "N of M" positions while moving through menus
 }
+
+// A yes/no confirmation built on the shared menu m via setupmenu, used instead of form_menu's built-in yes_no
+// helper. Returns 0 for yes, 1 for no, and -1 for cancel (escape), so callers can treat escape as a real cancel
+// rather than a "no". No item is auto-focused (reset leaves focus_first_item false), so the user arrows to a
+// choice. run() drives the menu and tears its window down on exit, like the app's other menus.
+int confirm(const string&in prompt)
+{
+	setupmenu();
+	m.intro_text = prompt; // spoken when the menu opens; run() calls intro()
+	m.add_item("yes"); // index 0
+	m.add_item("no");  // index 1
+	return m.run(); // 0 = yes, 1 = no, -1 = escape/cancel
+}
+
