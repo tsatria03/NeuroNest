@@ -1,4 +1,4 @@
-new in 1.2.
+New in 1.2.
 Made it so the dialog theme menu now shows which theme is currently active, making it easier to know which one is in use before switching to another one.
 Added the ability to change the dialog theme for reading notes in the note editor. The dialog theme will also be saved the next time you relaunch the app.
 Added the ability to quickly read your written notes with the new read note button in the note editor. This will use the virtual dialog to read them. Multiline text is also allowed in the note as well.
@@ -9,7 +9,7 @@ Simplified the emoji system by removing the old web-based parsing logic and swit
 Removed all of the skin tone emoji variations from the people & body category to streamline the emoji list and reduce clutter in the emoji menu.
 Made it so the emoji menu shows the user how many emojies there are for each category of emojis while hovering over the item.
 Resolved an issue where the displayed emoji names were sorted independently from their corresponding actual emoji characters, causing the wrong emoji to be copied. The system now sorts both the emoji names and characters together to ensure correct alignment and accurate clipboard copying.
-new in 1.1
+New in 1.1.
 Added the ability to insert emoticons in your notes. There's now a button to brows through all available emojis by category. These are able to be copied to the clipboard for quick pasting into your current note.
 Improved duplicate name detection when creating new notes. If a user attempts to create an untitled or custom titled note, and the file already exists, the app now displays a clear error message and aborts the creation.
 Improved the readability of note names inside various alerts and dialogs. Whenever a note is opened, saved, renamed, or shown in info popups, the displayed note name no longer includes the full data/notes path. Instead, only the clean note name is shown, making alerts easier to read and more user-friendly.
@@ -20,7 +20,7 @@ Replaced the old Open File Dialog with a new and improved Menu-Based list of not
 Enhanced the close note dialog by replacing the original two-prompt confirmation system with a single streamlined menu. Users are now presented with a clear 3-option dialog for what to do with the written note. This improves usability, prevents accidental data loss, and keeps the workflow smooth and intuitive.
 Made it so the function keys don't trigger actions related to the input box unless you're spisificly focused on the control.
 The word count system has been fully removed due to inconsistent behavior and inaccurate results across various input scenarios.
-new in 1.0
+New in 1.0.
 Resolved an issue where the line count would still show as 1 after all content had been deleted from a note. The get_note_stats function now accurately skips over empty or whitespace-filled lines.
 Resolved an issue where the word count would incorrectly display as 1 even if the note was empty or only contained spaces. The get_note_stats function now properly trims and checks for real word content before attempting to count it.
 Added the ability to view information for the currently opened note. You can now press the note info button in the note editor to view it's statistics, such as character count, word count, and line count.
