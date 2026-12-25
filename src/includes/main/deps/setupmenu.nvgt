@@ -1,0 +1,10 @@
+// Reset the shared form_menu "m" (declared in dec.nvgt) before building a menu with it. NeuroNest calls this at
+// the start of each menu (notes.nvgt), then adds items and calls m.run(). NeuroNest ships no menu sounds (only
+// the dialog themes under sounds/main/ui/dialogs), so this just returns m to a clean state; it replaces the
+// setup that NeuroNest's old 'menu' class did before it was migrated to form_menu.
+void setupmenu()
+{
+	m.reset(true); // true also clears any previous items/settings so each menu starts fresh
+	m.wrap = true;
+	m.speak_position_information = false; // do not speak "N of M" positions while moving through menus
+}
