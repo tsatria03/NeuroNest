@@ -33,7 +33,7 @@ Added the ability to rename notes in the note editor screen.
 Resolved an issue where cycling keyboard themes using the F1 key could select incorrect themes due to the theme list being sorted after the index was incremented. The sorting is now applied before index changes, ensuring consistent theme order and proper selection.
 Added a sound to indicate changing keyboard themes. This sound is available for all keyboard themes.
 Fixed a bug where keyboard themes had problems showing up propperly upon launching the app. This also effected the F1 key to change them as well.
-Added the ability to cycle through the available keyboard themes found in the sounds folder. You can press F1 to do this in all input boxes. The keyboard theme will also be saved the next time you relaunch the app.
+Added the ability to cycle through the available keyboard themes found in the sounds/app/keyboards folder. You can press F1 to do this in all input boxes. The keyboard theme will also be saved the next time you relaunch the app.
 Resolved an issue where the text input box was not propperly initialized with the contents of a file when opening up existing notes.
 Added the ability to save created files to a custom location instead of the default preconfigured location.
 Added the ability to open an existing file within the note editor screen.

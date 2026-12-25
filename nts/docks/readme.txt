@@ -12,6 +12,6 @@ Choose “Create note” or “Load note” from the menu.
 Start typing your note.
 Use the “Save” or “Save As” buttons when you're ready to finish writing your thoughts.
 Press F1 in any input box to cycle through the available keyboard themes.
-You can place new keyboard theme folders in sounds/typing themes.
+You can place new keyboard theme folders in sounds/app/keyboards.
 
 Enjoy, and happy sketching!
