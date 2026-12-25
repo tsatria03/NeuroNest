@@ -1,0 +1,54 @@
+// Assets (sounds, docks, lib) live in the nts/ folder beside the launcher, not next to this script, and the
+// build (tools.py) copies them into the release bundle. So no #pragma asset/document here: those resolve
+// relative to this script in src/ and would make nvgt -c look for src/sounds, which does not exist.
+#include"includes/includes.nvgt"
+
+void main()
+{
+if (!directory_exists("data/preffs")) directory_create("data/preffs");
+if (!directory_exists("data/notes")) directory_create("data/notes");
+readpreffs();
+load_emojis();
+if (check_emojis()) {
+    save_emojis();
+}
+else
+{
+    alert("Emoji file not saved", "One or more errors were found in your emoji data.");
+}
+keyboardthemes = list_folders("sounds/app/keyboards/");
+keyboardthemes.sort(natural_number_sort);
+if (keyboardthemes.length() > 0)
+{
+bool found_theme = false;
+for (uint i = 0; i < keyboardthemes.length(); i++)
+{
+if (keyboardthemes[i] == keyboardtheme)
+{
+current_key_theme_index = i;
+found_theme = true;
+break;
+}
+}
+if (!found_theme)
+{
+keyboardtheme = keyboardthemes[0];
+current_key_theme_index = 0;
+}
+}
+else
+{
+alert("No keyboard themes found!", "Make sure folders are in: sounds/app/keyboards/");
+}
+show_window("NeuroNest, version "+version);
+if(appstence.is_already_running)
+{
+alert("error", "You can only have one instence of this app running!");
+exit();
+}
+else
+{
+wait(500);
+    notewriter();
+}
+}

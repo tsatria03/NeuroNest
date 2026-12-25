@@ -197,10 +197,10 @@ form.focus(dockbox);
 }
 if (form.is_pressed(dlgdock))
 {
-    array<string> themes = find_directories("sounds/dialogs/*");
+    array<string> themes = find_directories("sounds/main/ui/dialogs/*");
     if (themes.length() == 0)
     {
-        alert("No themes found", "There are no dialog sound themes in the sounds/dialogs folder.");
+        alert("No themes found", "There are no dialog sound themes in the sounds/main/ui/dialogs folder.");
         wait(500);
 form.focus(dlgdock);
     }

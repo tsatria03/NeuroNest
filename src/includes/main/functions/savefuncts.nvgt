@@ -7,7 +7,7 @@ themesound=st.read_bool("themesound");
 }
 if(st.d.exists("echomode"))
 {
-echomode=st.read_number("echomode");
+echomode=st.read_int("echomode");
 form.set_default_keyboard_echo(echomode);
 }
 if(st.d.exists("dlgtheme"))
