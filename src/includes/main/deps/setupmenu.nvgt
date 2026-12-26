@@ -5,6 +5,7 @@
 void setupmenu()
 {
 	m.reset(true); // true also clears any previous items/settings so each menu starts fresh
+	m.first_letter_navigation=true;
 	m.wrap = true;
 	m.speak_position_information = false; // do not speak "N of M" positions while moving through menus
 }

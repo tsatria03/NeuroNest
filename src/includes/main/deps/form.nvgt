@@ -3292,8 +3292,6 @@ class control {
 						edit(char);
 					else
 						add(char);
-					if (char == " " && themesound == true) spool.play_stationary(find_sound("sounds/app/keyboards/" + keyboardtheme + "/*space*"), false);
-					if (char != " " && themesound == true) spool.play_stationary(find_sound("sounds/app/keyboards/" + keyboardtheme + "/*type*"), false);
 				}
 				if ((clipboard_flags & clipboard_flag_cut > 0) && (keyboard_modifiers & KEYMOD_CTRL > 0) && (key_repeating(KEY_X)) && password_mask == "")
 					cut_highlighted();
@@ -3651,7 +3649,7 @@ class control {
 						}
 					}
 				}
-				if (@event_callback != null and list_position != old_list_position) {
+				if (@event_callback != null and speak_pos) {
 					dictionary args = {{"multinav", multinav_characters}};
 					if (event_callback(f, tab_index, event_list_cursor, args) == 1) {
 						list_position = old_list_position;
@@ -4198,7 +4196,6 @@ class control {
 	void delete_highlighted(int from_start, bool speak_deleted) {
 		if ((text == "") || (read_only == true))
 			return;
-		if (themesound == true) spool.play_stationary(find_sound("sounds/app/keyboards/" + keyboardtheme + "/*delete*"), false);
 		if (sel_start > -1 && sel_end > -1 && sel_start <= sel_end) {
 			cursor = sel_start;
 			text = text.substr(0, cursor) + text.substr(sel_end + 1);
@@ -4250,7 +4247,6 @@ class control {
 		if (multiline == false)
 			return;
 		add("\n");
-		if (themesound == true) spool.play_stationary(find_sound("sounds/app/keyboards/" + keyboardtheme + "/*return*"), false);
 		if (echo_flag != textflag_none)
 			speak("New Line", true);
 	}
